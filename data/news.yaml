@@ -1,0 +1,5 @@
+# Replace [] with a list of entries. Quote dates and use YYYY-MM-DD.
+# - date: "YYYY-MM-DD"
+#   category: "Paper"
+#   text: "Announcement with an optional [link](https://example.org/)."
+[]

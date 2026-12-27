@@ -5,12 +5,6 @@ main:
   - name: Research
     url: /research/
     weight: 20
-  - name: Recruiting
-    url: /#recruiting
-    weight: 30
   - name: People
-    url: /#people
+    url: /people/
     weight: 40
-  - name: Hsu-Chao Lai
-    url: https://hcltw.github.io/
-    weight: 50

@@ -25,8 +25,8 @@
   </div>
 </section>
 
-<section id="recruiting" class="lab-recruiting" aria-labelledby="lab-recruiting-title">
-  <div class="lab-recruiting-card">
+<section id="recruiting" class="lab-panel lab-recruiting" aria-labelledby="lab-recruiting-title">
+  <div class="lab-panel-card">
     <h2 id="lab-recruiting-title"><span aria-hidden="true">📣</span> We Are Looking for Curious Minds</h2>
     <ul>
       <li><strong>Position:</strong> Master's Students</li>
@@ -37,4 +37,28 @@
   </div>
 </section>
 
-{{ partial "blox/lab-member-demos.html" . }}
+{{ with site.Data.news }}
+  {{ $items := sort . "date" "desc" }}
+  <section id="news" class="lab-panel" aria-labelledby="news-title">
+    <div class="lab-panel-card">
+      <h2 id="news-title"><span aria-hidden="true">📰</span> News</h2>
+      <ul>
+        {{ range first 5 $items }}{{ template "lab-news-item" . }}{{ end }}
+      </ul>
+      {{ if gt (len $items) 5 }}
+        <details>
+          <summary>View all news</summary>
+          <ul>{{ range after 5 $items }}{{ template "lab-news-item" . }}{{ end }}</ul>
+        </details>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{ define "lab-news-item" }}
+  <li>
+    <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+    {{ with .category }}<strong>{{ . }}</strong>{{ end }}
+    {{ .text | markdownify }}
+  </li>
+{{ end }}
