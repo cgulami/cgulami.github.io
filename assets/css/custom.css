@@ -15,6 +15,12 @@
   padding: 0 1.5rem;
 }
 
+.hbb-section.blox-lab-member-demos,
+.hbb-section.blox-research-cards {
+  --heading-gap: 4rem;
+  padding-top: var(--heading-gap);
+}
+
 .lab-people-heading h1,
 .research-overview > h1 {
   text-align: center;
@@ -23,7 +29,7 @@
 .lab-people-heading h1,
 .research-overview > h1,
 .research-detail > h1 {
-  margin: 0 0 2rem;
+  margin: 0 0 var(--heading-gap, 2rem);
   color: rgb(17 24 39);
   font-size: 2.25rem;
   font-weight: 700;
