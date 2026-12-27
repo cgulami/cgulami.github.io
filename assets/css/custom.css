@@ -16,6 +16,11 @@
 }
 
 .lab-people-heading h1,
+.research-overview > h1 {
+  text-align: center;
+}
+
+.lab-people-heading h1,
 .research-overview > h1,
 .research-detail > h1 {
   margin: 0 0 2rem;
