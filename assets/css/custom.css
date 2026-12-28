@@ -473,3 +473,18 @@
 #news details ul { margin-top: 1rem; }
 #news ul:last-child { margin-bottom: 0; }
 #news a { text-decoration: underline; }
+
+/* Keep the outbound mark aligned with the label across fonts. */
+#nav-menu .nav-link[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  width: .78em;
+  height: .78em;
+  margin-inline-start: .3em;
+  vertical-align: .035em;
+  background: currentColor;
+  opacity: .78;
+  --outbound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13 13 3M4 3h9v9'/%3E%3C/svg%3E");
+  -webkit-mask: var(--outbound) center/contain no-repeat;
+  mask: var(--outbound) center/contain no-repeat;
+}

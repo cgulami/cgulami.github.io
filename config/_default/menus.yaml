@@ -8,6 +8,6 @@ main:
   - name: Research
     url: /research/
     weight: 30
-  - name: Lab Director ↗
+  - name: Lab Director
     url: https://hcltw.github.io/
     weight: 40
