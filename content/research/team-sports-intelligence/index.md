@@ -2,7 +2,7 @@
 title: Team Sports Intelligence
 summary: Revealing team dynamics and tactics through movement data.
 weight: 30
-youtube: 8fezenZoE4w
+youtube: nTK895s9d3E
 keywords:
   - Team Dynamics
   - Tactical Analysis
