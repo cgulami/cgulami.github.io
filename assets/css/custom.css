@@ -223,6 +223,7 @@
 }
 
 .research-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -255,6 +256,7 @@
 
 .research-card-image,
 .research-detail-image {
+  height: auto;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -276,7 +278,20 @@
   background: rgb(255 255 255 / 0.78);
 }
 
+.research-card-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.research-card video {
+  position: relative;
+  z-index: 1;
+}
+
 .research-card-body {
+  color: inherit;
+  text-decoration: none;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -325,7 +340,7 @@
 .course-card:hover .card-more,
 .course-card:focus-visible .card-more,
 .research-card:hover .card-more,
-.research-card:focus-visible .card-more {
+.research-card-body:focus-visible .card-more {
   color: rgb(var(--color-primary-700));
 }
 
@@ -336,7 +351,7 @@
 .dark .course-card:hover .card-more,
 .dark .course-card:focus-visible .card-more,
 .dark .research-card:hover .card-more,
-.dark .research-card:focus-visible .card-more {
+.dark .research-card-body:focus-visible .card-more {
   color: rgb(var(--color-primary-300));
 }
 

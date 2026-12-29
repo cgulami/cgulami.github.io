@@ -2,8 +2,10 @@
 <article class="research-detail">
   <h1>{{ .Title }}</h1>
 
-  {{ with .Params.image }}
-    {{ with resources.Get . }}
+  {{ if .Params.video }}
+    {{ partial "research-video.html" (dict "page" . "class" "research-detail-image") }}
+  {{ else if .Params.image }}
+    {{ with resources.Get .Params.image }}
       {{ $detail_image := .Fill "1600x900 webp q85" }}
       <img class="research-detail-image" src="{{ $detail_image.RelPermalink }}" alt="{{ $.Params.image_alt }}" width="{{ $detail_image.Width }}" height="{{ $detail_image.Height }}">
     {{ end }}

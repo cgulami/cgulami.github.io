@@ -13,9 +13,11 @@
   <div class="research-card-grid">
     {{ range sort $research_section.RegularPages "Params.weight" "asc" }}
       {{ $research := . }}
-      <a href="{{ .RelPermalink }}" class="research-card">
-        {{ with .Params.image }}
-          {{ with resources.Get . }}
+      <article class="research-card">
+        {{ if .Params.video }}
+          {{ partial "research-video.html" (dict "page" . "class" "research-card-image") }}
+        {{ else if .Params.image }}
+          {{ with resources.Get .Params.image }}
             {{ $card_image := .Fill "960x540 webp q82" }}
             <img class="research-card-image" src="{{ $card_image.RelPermalink }}" alt="{{ $research.Params.image_alt }}" loading="lazy" width="{{ $card_image.Width }}" height="{{ $card_image.Height }}">
           {{ end }}
@@ -25,15 +27,15 @@
             <span>Video coming soon</span>
           </div>
         {{ end }}
-        <div class="research-card-body">
+        <a class="research-card-body" href="{{ .RelPermalink }}">
           <h2>{{ .Title }}</h2>
           <p>{{ .Params.summary }}</p>
           <div class="research-keywords">
             {{ range .Params.keywords }}<span>{{ . }}</span>{{ end }}
           </div>
           <span class="card-more">See more <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
+        </a>
+      </article>
     {{ end }}
   </div>
 </div>

@@ -2,8 +2,9 @@
 title: Group Recommendation
 summary: Reconciling diverse preferences for decisions made together.
 weight: 10
-image: media/research/group-recommendation.png
-image_alt: A virtual-reality group shopping scene
+video: trip.mp4
+poster: trip.webp
+video_alt: Four friends compare solo and group trips, then split up and reunite as they travel.
 keywords:
   - Group Recommendation
   - Preference Conflict

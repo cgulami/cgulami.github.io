@@ -1,0 +1,9 @@
+{{ $page := .page }}
+{{ with $page.Resources.GetMatch $page.Params.video }}
+  <video class="{{ $.class }}" controls playsinline preload="none" width="1280" height="720"
+    {{ with $page.Resources.GetMatch $page.Params.poster }}poster="{{ .RelPermalink }}"{{ end }}
+    aria-label="{{ $page.Params.video_alt }}">
+    <source src="{{ .RelPermalink }}" type="video/mp4">
+    <a href="{{ .RelPermalink }}">Watch {{ $page.Title }}</a>
+  </video>
+{{ end }}
