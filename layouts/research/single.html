@@ -2,7 +2,7 @@
 <article class="research-detail">
   <h1>{{ .Title }}</h1>
 
-  {{ if .Params.video }}
+  {{ if .Params.youtube }}
     {{ partial "research-video.html" (dict "page" . "class" "research-detail-image") }}
   {{ else if .Params.image }}
     {{ with resources.Get .Params.image }}

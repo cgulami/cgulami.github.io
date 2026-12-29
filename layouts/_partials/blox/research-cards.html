@@ -14,7 +14,7 @@
     {{ range sort $research_section.RegularPages "Params.weight" "asc" }}
       {{ $research := . }}
       <article class="research-card">
-        {{ if .Params.video }}
+        {{ if .Params.youtube }}
           {{ partial "research-video.html" (dict "page" . "class" "research-card-image") }}
         {{ else if .Params.image }}
           {{ with resources.Get .Params.image }}

@@ -256,6 +256,7 @@
 
 .research-card-image,
 .research-detail-image {
+  border: 0;
   height: auto;
   display: block;
   width: 100%;
@@ -284,7 +285,7 @@
   inset: 0;
 }
 
-.research-card video {
+.research-card iframe {
   position: relative;
   z-index: 1;
 }
