@@ -15,7 +15,14 @@
       {{ $research := . }}
       <article class="research-card">
         {{ if .Params.youtube }}
-          {{ partial "research-video.html" (dict "page" . "class" "research-card-image") }}
+          <a class="research-play" href="{{ .RelPermalink }}?play=1#research-film" aria-label="Play {{ .Title }} on the topic page">
+            {{ with .Resources.GetMatch "thumbnail.webp" }}
+              <img class="research-card-image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+            {{ else }}
+              <img class="research-card-image" src="https://i.ytimg.com/vi/{{ .Params.youtube }}/hqdefault.jpg" alt="" loading="lazy">
+            {{ end }}
+            <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#173a46" fill-opacity=".88"/><path fill="white" d="M26 19 46 32 26 45Z"/></svg>
+          </a>
         {{ else if .Params.image }}
           {{ with resources.Get .Params.image }}
             {{ $card_image := .Fill "960x540 webp q82" }}

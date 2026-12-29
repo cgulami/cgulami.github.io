@@ -285,10 +285,19 @@
   inset: 0;
 }
 
-.research-card iframe {
+.research-play {
   position: relative;
   z-index: 1;
+  display: grid;
+  place-items: center;
 }
+.research-play svg {
+  position: absolute;
+  width: min(17%, 4rem);
+  transition: transform 160ms ease;
+}
+.research-play:is(:hover, :focus-visible) svg { transform: scale(1.09); }
+#research-film { scroll-margin-top: 6rem; }
 
 .research-card-body {
   color: inherit;
