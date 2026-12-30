@@ -2,19 +2,40 @@
 <article class="research-detail">
   <h1>{{ .Title }}</h1>
 
-  {{ if .Params.youtube }}
-    {{ partial "research-video.html" (dict "page" . "class" "research-detail-image") }}
-  {{ else if .Params.image }}
-    {{ with resources.Get .Params.image }}
-      {{ $detail_image := .Fill "1600x900 webp q85" }}
-      <img class="research-detail-image" src="{{ $detail_image.RelPermalink }}" alt="{{ $.Params.image_alt }}" width="{{ $detail_image.Width }}" height="{{ $detail_image.Height }}">
+  <div class="research-media">
+    {{ $topics := sort .Parent.RegularPages "Params.weight" "asc" }}
+    {{ $count := len $topics }}
+    {{ if gt $count 1 }}
+      {{ range $i, $topic := $topics }}
+        {{ if eq $topic.RelPermalink $.RelPermalink }}
+          {{ $previous := index $topics (mod (add $i (sub $count 1)) $count) }}
+          {{ $next := index $topics (mod (add $i 1) $count) }}
+          <nav class="topic-nav" aria-label="Research topics">
+            {{ range slice (dict "rel" "prev" "label" "Previous" "page" $previous) (dict "rel" "next" "label" "Next" "page" $next) }}
+              <a href="{{ .page.RelPermalink }}" rel="{{ .rel }}" aria-label="{{ .label }} topic: {{ .page.Title }}" title="{{ .page.Title }}">
+                <svg aria-hidden="true" width="30" height="80" viewBox="0 0 30 80" fill="none">
+                  <path d="M25 3 C9 6 22 33 4 40 C22 47 9 74 25 77" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {{ end }}
+          </nav>
+        {{ end }}
+      {{ end }}
     {{ end }}
-  {{ else }}
-    <div class="research-detail-video" aria-label="Video placeholder">
-      <span class="research-play-icon" aria-hidden="true">▶</span>
-      <span>Video coming soon</span>
-    </div>
-  {{ end }}
+    {{ if .Params.youtube }}
+      {{ partial "research-video.html" (dict "page" . "class" "research-detail-image") }}
+    {{ else if .Params.image }}
+      {{ with resources.Get .Params.image }}
+        {{ $detail_image := .Fill "1600x900 webp q85" }}
+        <img class="research-detail-image" src="{{ $detail_image.RelPermalink }}" alt="{{ $.Params.image_alt }}" width="{{ $detail_image.Width }}" height="{{ $detail_image.Height }}">
+      {{ end }}
+    {{ else }}
+      <div class="research-detail-video" aria-label="Video placeholder">
+        <span class="research-play-icon" aria-hidden="true">▶</span>
+        <span>Video coming soon</span>
+      </div>
+    {{ end }}
+  </div>
 
   <div class="research-description">
     {{ .Content }}
